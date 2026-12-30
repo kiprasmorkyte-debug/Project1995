@@ -1,0 +1,23 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+.claude/settings.local.json
+Content/Developers/
+Content/Collections/
+# Epic pavyzdziai, kuriu zaidimas nenaudoja (taupom vieta)
+Content/IsolatedExamples/
+Content/Vehicles/OffroadCar/
+# Mo kompiuteryje tai tik nuorodos i pagrindini projekta
+/Docs
+/SourceArt
+/Tools
