@@ -5,7 +5,7 @@ cd /d "%~dp0"
 set "PS=powershell -NoProfile -Command"
 set "DV=%USERPROFILE%\.diversion\bin\dv.exe"
 if not exist "%DV%" (echo Truksta Diversion: diversion.dev & goto stop)
-undefined
+%PS% "$d=(Get-Location).Path; if(Get-CimInstance Win32_Process -Filter \"Name='UnrealEditor.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine.Replace('/','\').ToLower().Contains($d.ToLower()+'\') -and -not (Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue).HasExited }){exit 1}"
 if errorlevel 1 (echo Sis projektas jau atidarytas Unreal. & goto stop)
 echo Gaunu kito pakeitimus...
 "%DV%" update
