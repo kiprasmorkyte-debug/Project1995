@@ -15,7 +15,7 @@ if errorlevel 1 (echo Sis projektas jau atidarytas Unreal. Issaugok, uzdaryk Unr
 call :sinchronizuoti || goto stop
 if /i "%~1"=="tik" (echo Baigta. & exit /b 0)
 
-for /f "usebackq delims=" %%i in (`%PS% "$d=(Get-ItemProperty 'HKLM:\SOFTWARE\EpicGames\Unreal Engine\5.9' -ErrorAction SilentlyContinue).InstalledDirectory; if(-not $d){$f=$env:ProgramData+'\Epic\UnrealEngineLauncher\LauncherInstalled.dat'; if(Test-Path $f){$d=((Get-Content -Raw $f ^| ConvertFrom-Json).InstallationList ^| Where-Object AppName -eq 'UE_5.9').InstallLocation}}; $d"`) do set "UE=%%i"
+for /f "usebackq delims=" %%i in (`%PS% "$d=(Get-ItemProperty 'HKLM:\SOFTWARE\EpicGames\Unreal Engine\5.9' -ErrorAction SilentlyContinue).InstalledDirectory; if(-not $d){$f=$env:ProgramData+'\Epic\UnrealEngineLauncher\LauncherInstalled.dat'; if(Test-Path $f){$d=((Get-Content -Raw $f | ConvertFrom-Json).InstallationList | Where-Object AppName -eq 'UE_5.9').InstallLocation}}; $d"`) do set "UE=%%i"
 if not exist "%UE%\Engine\Binaries\Win64\UnrealEditor.exe" (echo Nerandu Unreal Engine 5.9. & goto stop)
 echo.
 echo Atidarau Unreal. SIO LANGO NEUZDARYK: kai uzdarysi Unreal, jis issius tavo pakeitimus.
