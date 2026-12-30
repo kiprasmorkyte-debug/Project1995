@@ -9,5 +9,5 @@ Panevėžys, 1990-ieji. Dirba dviese: Mo ir jo draugas, kiekvienas savo kompiute
 - Jei žaidžiama (PIE), nestabdyk, palauk.
 - Stilius: grynas anime, plokščios spalvos, tušo linijos. Jokių tikrų firmų ženklų, svetimų autorių darbų nekopijuok.
 - Nieko nepirk ir nediek be leidimo. Slaptažodžių į projektą nerašyk.
-- Saugykla turi likti **privati**: joje yra Epic failų, kuriais galima dalintis tik su projekto komanda.
-- Siunčia ir gauna `ZAISTI_BENDRA.bat`. Niekada nedaryk `git push --force` ir `git reset --hard`.
+- Projektas turi likti **privati**: joje yra Epic failų, kuriais galima dalintis tik su projekto komanda.
+- Versijas saugo **Diversion** (`dv`), ne Git. Išsiųsti: `dv commit -a -m "ką pakeičiau"`. Kito pakeitimai atkeliauja patys. Prieš keisdamas failą patikrink `dv soft-locks`. Niekada nenaudok `dv reset`, `dv clean`, `dv obliterate`, `dv repo -d` be savininko leidimo.
